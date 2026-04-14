@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Orinoco - Boutique en ligne de caméras, peluches et meubles artisanaux. Découvrez nos produits uniques.">
+  <title>Orinoco | Accueil - Nos Produits</title>
+  <!-- Google Fonts : Inter pour une typographie moderne -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Feuille de style principale -->
+  <link rel="stylesheet" href="css/style.css">
+  <!-- Favicon -->
+  <link rel="icon" type="image/x-icon" href="http://localhost:3000/images/favicon.ico">
+</head>
+<body>
+
+  <!-- ============================================================
+       EN-TÊTE DU SITE : Logo, navigation et panier
+       ============================================================ -->
+  <header class="site-header" id="site-header">
+    <div class="header-container">
+      <!-- Logo et nom de la boutique -->
+      <a href="index.html" class="logo" id="logo-link">
+        <div class="logo-icon">O</div>
+        <span class="logo-text">Orinoco</span>
+      </a>
+
+      <!-- Navigation principale -->
+      <nav class="main-nav" id="main-nav">
+        <a href="index.html" class="nav-link active" id="nav-home">Accueil</a>
+        <a href="cart.html" class="nav-link" id="nav-cart">
+          Panier
+          <!-- Badge indiquant le nombre d'articles dans le panier -->
+          <span class="cart-badge" id="cart-badge">0</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ============================================================
+       SECTION HÉRO : Bannière d'accueil avec message principal
+       ============================================================ -->
+  <section class="hero" id="hero-section">
+    <div class="hero-content">
+      <h1 class="hero-title">Découvrez l'Artisanat<br><span class="hero-highlight">d'Exception</span></h1>
+      <p class="hero-subtitle">Des caméras vintage, des peluches adorables et du mobilier en chêne — tous fabriqués avec passion.</p>
+      <a href="#products-section" class="hero-cta" id="hero-cta-btn">Explorer nos produits</a>
+    </div>
+    <!-- Éléments décoratifs animés -->
+    <div class="hero-decoration">
+      <div class="hero-circle hero-circle-1"></div>
+      <div class="hero-circle hero-circle-2"></div>
+      <div class="hero-circle hero-circle-3"></div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       SECTION FILTRES : Boutons pour filtrer par catégorie
+       ============================================================ -->
+  <section class="filters-section" id="filters-section">
+    <div class="container">
+      <div class="filters" id="category-filters">
+        <button class="filter-btn active" data-category="all" id="filter-all">Tous les produits</button>
+        <button class="filter-btn" data-category="cameras" id="filter-cameras">📷 Caméras</button>
+        <button class="filter-btn" data-category="teddies" id="filter-teddies">🧸 Peluches</button>
+        <button class="filter-btn" data-category="furniture" id="filter-furniture">🪑 Meubles</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       SECTION PRODUITS : Grille de tous les produits
+       ============================================================ -->
+  <section class="products-section" id="products-section">
+    <div class="container">
+      <h2 class="section-title" id="section-title">Nos Produits</h2>
+      <!-- Indicateur de chargement -->
+      <div class="loader" id="products-loader">
+        <div class="loader-spinner"></div>
+        <p>Chargement des produits...</p>
+      </div>
+      <!-- Message d'erreur (caché par défaut) -->
+      <div class="error-message" id="error-message" style="display: none;">
+        <p>❌ Impossible de charger les produits. Veuillez réessayer.</p>
+        <button class="retry-btn" id="retry-btn" onclick="loadAllProducts()">Réessayer</button>
+      </div>
+      <!-- Grille de produits (remplie dynamiquement par JavaScript) -->
+      <div class="products-grid" id="products-grid"></div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       PIED DE PAGE
+       ============================================================ -->
+  <footer class="site-footer" id="site-footer">
+    <div class="container">
+      <p class="footer-text">&copy; 2026 Orinoco — Tous droits réservés. Projet e-commerce JavaScript.</p>
+    </div>
+  </footer>
+
+  <!-- Script JavaScript principal pour la page d'accueil -->
+  <script src="js/app.js"></script>
+
+</body>
+</html>

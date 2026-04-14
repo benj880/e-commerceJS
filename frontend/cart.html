@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Orinoco - Votre panier. Vérifiez vos articles et passez votre commande.">
+  <title>Orinoco | Panier</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+
+  <link rel="icon" type="image/x-icon" href="http://localhost:3000/images/favicon.ico">
+</head>
+
+<body>
+
+  <!-- en-tête du site -->
+  <header class="site-header" id="site-header">
+    <div class="header-container">
+      <a href="index.html" class="logo" id="logo-link">
+        <div class="logo-icon">O</div>
+        <span class="logo-text">Orinoco</span>
+      </a>
+      <nav class="main-nav" id="main-nav">
+        <a href="index.html" class="nav-link" id="nav-home">Accueil</a>
+        <a href="cart.html" class="nav-link active" id="nav-cart">
+          Panier
+          <span class="cart-badge" id="cart-badge">0</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <!--SECTION PANIER-->
+  <section class="cart-section" id="cart-section">
+    <div class="container">
+
+      <h1 class="page-title" id="cart-title">🛒 Votre Panier</h1>
+
+      <!--PANIER VIDE : Affiché lorsque le panier ne contient aucun article-->
+      <div class="empty-cart" id="empty-cart" style="display: none;">
+        <div class="empty-cart-icon">🛒</div>
+        <h2>Votre panier est vide</h2>
+        <p>Découvrez nos produits et ajoutez vos favoris au panier.</p>
+        <a href="index.html" class="hero-cta" id="shop-now-btn">Parcourir les produits</a>
+      </div>
+
+      <!--CONTENU DU PANIER : Affiché lorsque le panier contient des articles-->
+      <div class="cart-content" id="cart-content" style="display: none;">
+
+        <!-- Liste des articles du panier (remplie dynamiquement) -->
+        <div class="cart-items" id="cart-items"></div>
+
+        <!--RÉSUMÉ DU PANIER : Prix total et bouton de vidage-->
+        <div class="cart-summary" id="cart-summary">
+          <div class="cart-total" id="cart-total">
+            <span>Total :</span>
+            <span class="total-price" id="total-price">0,00 €</span>
+          </div>
+          <button class="clear-cart-btn" id="clear-cart-btn" type="button">Vider le panier</button>
+        </div>
+
+        <!--FORMULAIRE DE COMMANDE
+             Validation de tous les champs avant envoi à l'API.
+             Les champs requis : firstName, lastName, address, city, email
+             -->
+        <div class="order-form-section" id="order-form-section">
+          <h2 class="form-title" id="form-title">📋 Informations de livraison</h2>
+
+          <form class="order-form" id="order-form" novalidate>
+
+            <!-- Champ Prénom -->
+            <div class="form-group" id="form-group-firstname">
+              <label for="firstName">Prénom <span class="required">*</span></label>
+              <input type="text" id="firstName" name="firstName" placeholder="Votre prénom" required>
+              <span class="error-text" id="error-firstName"></span>
+            </div>
+
+            <!-- Champ Nom -->
+            <div class="form-group" id="form-group-lastname">
+              <label for="lastName">Nom <span class="required">*</span></label>
+              <input type="text" id="lastName" name="lastName" placeholder="Votre nom" required>
+              <span class="error-text" id="error-lastName"></span>
+            </div>
+
+            <!-- Champ Adresse -->
+            <div class="form-group" id="form-group-address">
+              <label for="address">Adresse <span class="required">*</span></label>
+              <input type="text" id="address" name="address" placeholder="Votre adresse complète" required>
+              <span class="error-text" id="error-address"></span>
+            </div>
+
+            <!-- Champ Ville -->
+            <div class="form-group" id="form-group-city">
+              <label for="city">Ville <span class="required">*</span></label>
+              <input type="text" id="city" name="city" placeholder="Votre ville" required>
+              <span class="error-text" id="error-city"></span>
+            </div>
+
+            <!-- Champ Email -->
+            <div class="form-group" id="form-group-email">
+              <label for="email">Email <span class="required">*</span></label>
+              <input type="email" id="email" name="email" placeholder="votre.email@exemple.com" required>
+              <span class="error-text" id="error-email"></span>
+            </div>
+
+            <!-- Bouton de soumission de commande -->
+            <button type="submit" class="submit-order-btn" id="submit-order-btn">
+              ✅ Passer la commande
+            </button>
+
+            <!-- Message d'erreur global du formulaire -->
+            <div class="form-global-error" id="form-global-error" style="display: none;"></div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <footer class="site-footer" id="site-footer">
+    <div class="container">
+      <p class="footer-text">&copy; 2026 Orinoco — Tous droits réservés. Projet e-commerce JavaScript.</p>
+    </div>
+  </footer>
+
+
+  <script src="js/cart.js"></script>
+
+</body>
+
+</html>

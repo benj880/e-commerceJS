@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Orinoco - Détails du produit. Personnalisez votre article avant de l'ajouter au panier.">
+  <title>Orinoco | Détails du Produit</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Feuille de style principale -->
+  <link rel="stylesheet" href="css/style.css">
+  <!-- Favicon -->
+  <link rel="icon" type="image/x-icon" href="http://localhost:3000/images/favicon.ico">
+</head>
+<body>
+
+  <!-- ============================================================
+       EN-TÊTE DU SITE
+       ============================================================ -->
+  <header class="site-header" id="site-header">
+    <div class="header-container">
+      <a href="index.html" class="logo" id="logo-link">
+        <div class="logo-icon">O</div>
+        <span class="logo-text">Orinoco</span>
+      </a>
+      <nav class="main-nav" id="main-nav">
+        <a href="index.html" class="nav-link" id="nav-home">Accueil</a>
+        <a href="cart.html" class="nav-link" id="nav-cart">
+          Panier
+          <span class="cart-badge" id="cart-badge">0</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ============================================================
+       SECTION DÉTAILS DU PRODUIT
+       ============================================================ -->
+  <section class="product-detail-section" id="product-detail-section">
+    <div class="container">
+
+      <!-- Lien de retour vers la page d'accueil -->
+      <a href="index.html" class="back-link" id="back-link">← Retour aux produits</a>
+
+      <!-- Indicateur de chargement -->
+      <div class="loader" id="product-loader">
+        <div class="loader-spinner"></div>
+        <p>Chargement du produit...</p>
+      </div>
+
+      <!-- Message d'erreur (caché par défaut) -->
+      <div class="error-message" id="error-message" style="display: none;">
+        <p>❌ Impossible de charger ce produit. Veuillez réessayer.</p>
+        <a href="index.html" class="retry-btn" id="go-back-btn">Retour à l'accueil</a>
+      </div>
+
+      <!-- Conteneur des détails du produit (rempli dynamiquement) -->
+      <div class="product-detail" id="product-detail" style="display: none;">
+
+        <!-- Colonne gauche : Image du produit -->
+        <div class="product-detail-image" id="product-detail-image">
+          <img src="" alt="" id="product-img">
+        </div>
+
+        <!-- Colonne droite : Informations et personnalisation -->
+        <div class="product-detail-info" id="product-detail-info">
+          <!-- Badge de la catégorie -->
+          <span class="product-category-badge" id="product-category-badge"></span>
+          <!-- Nom du produit -->
+          <h1 class="product-detail-name" id="product-detail-name"></h1>
+          <!-- Prix du produit -->
+          <p class="product-detail-price" id="product-detail-price"></p>
+          <!-- Description du produit -->
+          <p class="product-detail-description" id="product-detail-description"></p>
+
+          <!-- ============================================================
+               OPTIONS DE PERSONNALISATION
+               Important : Ces choix restent LOCAUX et ne sont PAS envoyés au serveur.
+               Ils sont uniquement stockés dans le localStorage avec le panier.
+               ============================================================ -->
+          <div class="product-customization" id="product-customization">
+            <label class="customization-label" id="customization-label" for="customization-select">
+              Option de personnalisation :
+            </label>
+            <select class="customization-select" id="customization-select">
+              <!-- Les options seront ajoutées dynamiquement via JavaScript -->
+            </select>
+          </div>
+
+          <!-- Sélecteur de quantité -->
+          <div class="quantity-selector" id="quantity-selector">
+            <label class="quantity-label" for="quantity-input">Quantité :</label>
+            <div class="quantity-controls">
+              <button class="quantity-btn" id="quantity-minus" type="button">−</button>
+              <input type="number" class="quantity-input" id="quantity-input" value="1" min="1" max="10">
+              <button class="quantity-btn" id="quantity-plus" type="button">+</button>
+            </div>
+          </div>
+
+          <!-- Bouton d'ajout au panier -->
+          <button class="add-to-cart-btn" id="add-to-cart-btn" type="button">
+            🛒 Ajouter au panier
+          </button>
+
+          <!-- Message de confirmation d'ajout au panier -->
+          <div class="cart-confirmation" id="cart-confirmation" style="display: none;">
+            ✅ Produit ajouté au panier !
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       PIED DE PAGE
+       ============================================================ -->
+  <footer class="site-footer" id="site-footer">
+    <div class="container">
+      <p class="footer-text">&copy; 2026 Orinoco — Tous droits réservés. Projet e-commerce JavaScript.</p>
+    </div>
+  </footer>
+
+  <!-- Script JavaScript pour la page produit -->
+  <script src="js/product.js"></script>
+
+</body>
+</html>
